@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Learning Task 6.2 – Animated Settings Icon</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #f0f2f5;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Animated Settings (Gear) Icon - 300 x 300 -->
+  <svg width="300" height="300" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+
+    <!-- Mask cuts the round hole out of the middle of the gear -->
+    <defs>
+      <mask id="hole">
+        <rect width="300" height="300" fill="white"/>
+        <circle cx="150" cy="150" r="34" fill="black"/>
+      </mask>
+    </defs>
+
+    <!-- The whole gear rotates around its center (150, 150) -->
+    <g mask="url(#hole)" fill="#4a5568">
+
+      <!-- Gear body -->
+      <circle cx="150" cy="150" r="80"/>
+
+      <!-- 8 teeth, each rotated 45 degrees apart -->
+      <rect x="130" y="40" width="40" height="50" rx="6" transform="rotate(0 150 150)"/>
+      <rect x="130" y="40" width="40" height="50" rx="6" transform="rotate(45 150 150)"/>
+      <rect x="130" y="40" width="40" height="50" rx="6" transform="rotate(90 150 150)"/>
+      <rect x="130" y="40" width="40" height="50" rx="6" transform="rotate(135 150 150)"/>
+      <rect x="130" y="40" width="40" height="50" rx="6" transform="rotate(180 150 150)"/>
+      <rect x="130" y="40" width="40" height="50" rx="6" transform="rotate(225 150 150)"/>
+      <rect x="130" y="40" width="40" height="50" rx="6" transform="rotate(270 150 150)"/>
+      <rect x="130" y="40" width="40" height="50" rx="6" transform="rotate(315 150 150)"/>
+
+      <!-- Animation: spin a full circle every 4 seconds, forever -->
+      <animateTransform
+        attributeName="transform"
+        type="rotate"
+        from="0 150 150"
+        to="360 150 150"
+        dur="4s"
+        repeatCount="indefinite"/>
+    </g>
+
+  </svg>
+
+</body>
+</html>
