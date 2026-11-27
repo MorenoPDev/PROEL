@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Learning Task 7.1</title>
+<style>
+  body { margin: 0; padding: 30px; background: #fff; }
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 200px);
+    gap: 30px;
+    justify-content: center;
+  }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+
+<div class="gallery">
+  <canvas id="sun"    width="200" height="200"></canvas>
+  <canvas id="moon"   width="200" height="200"></canvas>
+  <canvas id="saturn" width="200" height="200"></canvas>
+  <canvas id="rocket" width="200" height="200"></canvas>
+  <canvas id="helmet" width="200" height="200"></canvas>
+  <canvas id="alien"  width="200" height="200"></canvas>
+  <canvas id="star"   width="200" height="200"></canvas>
+  <canvas id="ufo"    width="200" height="200"></canvas>
+</div>
+
+<script>
+// Pastel colors
+const PURPLE = "#c9b6f2";
+const DEEP   = "#8e78d6";
+const PINK   = "#ffb8d9";
+const HOT    = "#ff8fc0";
+const BLUE   = "#b5e0ff";
+const YELLOW = "#ffe58a";
+const GOLD   = "#ffcf6b";
+const INK    = "#5b4a8a";
+
+// Get the drawing tool of a canvas
+function getCtx(id) {
+  return document.getElementById(id).getContext("2d");
+}
+
+// Draw a filled circle
+function circle(ctx, x, y, r, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+/* 1. SUN */
+(function () {
+  const ctx = getCtx("sun");
+
+  // 12 triangle rays
+  ctx.save();
+  ctx.translate(100, 100);
+  for (let i = 0; i < 12; i++) {
+    ctx.rotate(Math.PI / 6);
+    ctx.fillStyle = (i % 2 === 0) ? PINK : GOLD;
+    ctx.beginPath();
+    ctx.moveTo(-10, -52);
+    ctx.lineTo(0, -80);
+    ctx.lineTo(10, -52);
+    ctx.closePath();
+    ctx.fill();
+  }
+  ctx.restore();
+
+  circle(ctx, 100, 100, 46, GOLD);
+  circle(ctx, 100, 100, 36, YELLOW);
+})();
+
+/* 2. CRESCENT MOON */
+(function () {
+  const ctx = getCtx("moon");
+
+  ctx.save();
+  // cut a circle-shaped hole so the moon becomes a crescent
+  ctx.beginPath();
+  ctx.rect(0, 0, 200, 200);
+  ctx.arc(128, 84, 54, 0, Math.PI * 2);
+  ctx.clip("evenodd");
+
+  circle(ctx, 96, 104, 66, YELLOW);
+  circle(ctx, 58, 88, 8, GOLD);   // craters
+  circle(ctx, 52, 126, 6, GOLD);
+  circle(ctx, 80, 152, 7, GOLD);
+  ctx.restore();
+})();
+
+/* 3. SATURN */
+(function () {
+  const ctx = getCtx("saturn");
+
+  // draw the tilted ring (whole or front half only)
+  function ring(frontOnly) {
+    ctx.save();
+    ctx.translate(100, 102);
+    ctx.rotate(-0.35);
+    ctx.lineWidth = 12;
+    ctx.strokeStyle = YELLOW;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 84, 22, 0, 0, frontOnly ? Math.PI : Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  ring(false);                       // back of ring
+  circle(ctx, 100, 100, 46, PURPLE); // planet
+
+  // stripes kept inside the planet
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(100, 100, 46, 0, Math.PI * 2);
+  ctx.clip();
+  ctx.fillStyle = PINK;
+  ctx.fillRect(50, 70, 100, 10);
+  ctx.fillRect(50, 120, 100, 9);
+  ctx.restore();
+
+  ring(true);                        // front of ring
+})();
+
+/* 4. ROCKET */
+(function () {
+  const ctx = getCtx("rocket");
+
+  // flame
+  ctx.fillStyle = GOLD;
+  ctx.beginPath();
+  ctx.moveTo(80, 140);
+  ctx.quadraticCurveTo(100, 200, 120, 140);
+  ctx.fill();
+  ctx.fillStyle = YELLOW;
+  ctx.beginPath();
+  ctx.moveTo(90, 140);
+  ctx.quadraticCurveTo(100, 176, 110, 140);
+  ctx.fill();
+
+  // fins
+  ctx.fillStyle = DEEP;
+  ctx.beginPath();
+  ctx.moveTo(68, 98);
+  ctx.quadraticCurveTo(34, 112, 36, 152);
+  ctx.lineTo(70, 134);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(132, 98);
+  ctx.quadraticCurveTo(166, 112, 164, 152);
+  ctx.lineTo(130, 134);
+  ctx.fill();
+
+  // body
+  ctx.fillStyle = BLUE;
+  ctx.beginPath();
+  ctx.moveTo(100, 14);
+  ctx.quadraticCurveTo(142, 52, 136, 140);
+  ctx.lineTo(64, 140);
+  ctx.quadraticCurveTo(58, 52, 100, 14);
+  ctx.fill();
+
+  // pink nose
+  ctx.fillStyle = HOT;
+  ctx.beginPath();
+  ctx.moveTo(100, 14);
+  ctx.quadraticCurveTo(122, 32, 130, 64);
+  ctx.lineTo(70, 64);
+  ctx.quadraticCurveTo(78, 32, 100, 14);
+  ctx.fill();
+
+  // bottom band
+  ctx.fillStyle = PURPLE;
+  ctx.fillRect(64, 128, 72, 12);
+
+  // window
+  circle(ctx, 100, 92, 16, DEEP);
+  circle(ctx, 100, 92, 11, "#fff6e0");
+})();
+
+/* 5. ASTRONAUT HELMET */
+(function () {
+  const ctx = getCtx("helmet");
+
+  // neck ring
+  ctx.fillStyle = PINK;
+  ctx.fillRect(58, 150, 84, 30);
+  ctx.fillStyle = HOT;
+  ctx.fillRect(58, 168, 84, 12);
+
+  // ear pieces
+  circle(ctx, 28, 98, 12, PINK);
+  circle(ctx, 172, 98, 12, PINK);
+
+  // helmet
+  circle(ctx, 100, 98, 68, PURPLE);
+
+  // visor
+  ctx.fillStyle = DEEP;
+  ctx.beginPath();
+  ctx.ellipse(100, 100, 50, 40, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // shine on the visor
+  ctx.strokeStyle = "#fff";
+  ctx.lineWidth = 6;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.arc(100, 100, 34, 1.15 * Math.PI, 1.4 * Math.PI);
+  ctx.stroke();
+  circle(ctx, 124, 116, 4, "#fff");
+})();
+
+/* 6. CUTE ALIEN */
+(function () {
+  const ctx = getCtx("alien");
+
+  // antennae
+  ctx.strokeStyle = DEEP;
+  ctx.lineWidth = 5;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(78, 62);
+  ctx.quadraticCurveTo(68, 36, 56, 30);
+  ctx.moveTo(122, 62);
+  ctx.quadraticCurveTo(132, 36, 144, 30);
+  ctx.stroke();
+  circle(ctx, 55, 28, 9, HOT);
+  circle(ctx, 145, 28, 9, HOT);
+
+  // body
+  ctx.fillStyle = PURPLE;
+  ctx.beginPath();
+  ctx.ellipse(100, 174, 32, 20, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // head
+  ctx.fillStyle = BLUE;
+  ctx.beginPath();
+  ctx.ellipse(100, 108, 62, 52, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // eyes
+  ctx.fillStyle = INK;
+  ctx.beginPath();
+  ctx.ellipse(76, 104, 14, 19, 0.3, 0, Math.PI * 2);
+  ctx.ellipse(124, 104, 14, 19, -0.3, 0, Math.PI * 2);
+  ctx.fill();
+  circle(ctx, 72, 96, 5, "#fff");
+  circle(ctx, 120, 96, 5, "#fff");
+
+  // smile
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.arc(100, 130, 8, 0.1 * Math.PI, 0.9 * Math.PI);
+  ctx.stroke();
+})();
+
+/* 7. SHOOTING STAR */
+(function () {
+  const ctx = getCtx("star");
+  ctx.lineCap = "round";
+  ctx.lineWidth = 10;
+
+  // three tails
+  ctx.strokeStyle = PINK;
+  ctx.beginPath();
+  ctx.moveTo(108, 70);
+  ctx.quadraticCurveTo(66, 74, 14, 112);
+  ctx.stroke();
+
+  ctx.strokeStyle = PURPLE;
+  ctx.beginPath();
+  ctx.moveTo(110, 92);
+  ctx.quadraticCurveTo(74, 108, 24, 148);
+  ctx.stroke();
+
+  ctx.strokeStyle = BLUE;
+  ctx.beginPath();
+  ctx.moveTo(120, 110);
+  ctx.quadraticCurveTo(90, 138, 50, 180);
+  ctx.stroke();
+
+  // 5-point star
+  const cx = 130, cy = 84, outer = 54, inner = 26;
+  ctx.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const r = (i % 2 === 0) ? outer : inner;
+    const a = -Math.PI / 2 - 0.3 + i * Math.PI / 5;
+    const x = cx + Math.cos(a) * r;
+    const y = cy + Math.sin(a) * r;
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.closePath();
+  ctx.fillStyle = GOLD;
+  ctx.fill();
+  ctx.strokeStyle = GOLD;
+  ctx.lineWidth = 8;
+  ctx.lineJoin = "round";
+  ctx.stroke();
+  circle(ctx, cx, cy, 20, YELLOW);
+})();
+
+/* 8. UFO */
+(function () {
+  const ctx = getCtx("ufo");
+
+  // light beam
+  ctx.fillStyle = "rgba(255, 229, 138, 0.55)";
+  ctx.beginPath();
+  ctx.moveTo(76, 124);
+  ctx.lineTo(124, 124);
+  ctx.lineTo(160, 192);
+  ctx.lineTo(40, 192);
+  ctx.closePath();
+  ctx.fill();
+
+  // dome
+  ctx.fillStyle = BLUE;
+  ctx.beginPath();
+  ctx.arc(100, 92, 40, Math.PI, 0);
+  ctx.closePath();
+  ctx.fill();
+  circle(ctx, 100, 78, 14, PINK);   // little passenger
+
+  // saucer
+  ctx.fillStyle = PURPLE;
+  ctx.beginPath();
+  ctx.ellipse(100, 108, 80, 26, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // lights
+  circle(ctx, 46, 110, 6, YELLOW);
+  circle(ctx, 73, 122, 6, PINK);
+  circle(ctx, 100, 126, 6, YELLOW);
+  circle(ctx, 127, 122, 6, PINK);
+  circle(ctx, 154, 110, 6, YELLOW);
+})();
+</script>
+
+</body>
+</html>
